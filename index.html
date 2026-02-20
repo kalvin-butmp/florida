@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classement Soirée 🔥</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(220, 38, 38, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(220, 38, 38, 0.8); }
+    }
+    @keyframes rainbow-fall {
+      0% { 
+        opacity: 1; 
+        transform: translateY(0) rotate(0deg);
+      }
+      100% { 
+        opacity: 0; 
+        transform: translateY(100vh) rotate(720deg);
+      }
+    }
+    @keyframes cannelle-rise {
+      0% { 
+        opacity: 1; 
+        transform: translateY(0) scale(1);
+      }
+      100% { 
+        opacity: 0; 
+        transform: translateY(-100vh) scale(0.5);
+      }
+    }
+    @keyframes aquaflamme-fall {
+      0% {
+        opacity: 1;
+        transform: translateY(-100px) scale(0.3);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(100vh) scale(1.2);
+      }
+    }
+    @keyframes abdos-bounce {
+      0%, 100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        opacity: 0.8;
+      }
+    }
+    @keyframes poterie-spin {
+      0% {
+        opacity: 1;
+        transform: rotateX(0) rotateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: rotateX(720deg) rotateY(720deg) scale(0.2);
+      }
+    }
+    @keyframes esteban-float {
+      0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0.5);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-100vh) scale(1);
+      }
+    }
+    @keyframes rainbow-spin {
+      0% { transform: rotateZ(0deg); }
+      100% { transform: rotateZ(360deg); }
+    }
+    .animate-flicker { animation: flicker 2s infinite; }
+    .animate-slideUp { animation: slideUp 0.5s ease-out forwards; }
+    .animate-pulse-glow { animation: pulse-glow 2s infinite; }
+    .rainbow-flag { 
+      animation: rainbow-fall 3s ease-in forwards;
+      position: fixed;
+      font-size: 3rem;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .fire-gradient { background: linear-gradient(135deg, #1a1a1a 0%, #2d1f1f 50%, #1a1a1a 100%); }
+    .card-dark { background: linear-gradient(145deg, #1f1f1f, #2a2a2a); }
+    .btn-fire { 
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      transition: all 0.3s ease;
+    }
+    .btn-fire:hover { 
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      transform: scale(1.05);
+    }
+    .person-card {
+      background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
+      border: 2px solid #dc2626;
+      transition: all 0.3s ease;
+    }
+    .person-card:hover {
+      border-color: #ef4444;
+      transform: translateY(-5px);
+    }
+    .person-card.kalvin-selected {
+      animation: rainbow-spin 0.5s ease-out;
+      background: linear-gradient(145deg, #ff1493, #ff69b4) !important;
+      border-color: #ffff00 !important;
+    }
+    .rank-1 { background: linear-gradient(135deg, #ffd700, #ffb300); color: #1a1a1a; }
+    .rank-2 { background: linear-gradient(135deg, #c0c0c0, #a0a0a0); color: #1a1a1a; }
+    .rank-3 { background: linear-gradient(135deg, #cd7f32, #b87333); color: #1a1a1a; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full fire-gradient text-white overflow-auto"><!-- Page d'accueil -->
+   <div id="welcome-page" class="min-h-full flex flex-col items-center justify-center p-6">
+    <div class="text-center animate-slideUp">
+     <div class="text-6xl mb-4 animate-flicker">
+      🔥
+     </div>
+     <h1 id="main-title" class="text-5xl md:text-7xl font-bold mb-4" style="font-family: 'Bebas Neue', sans-serif; color: #dc2626;">QUI VA BOIRE LE PLUS ?</h1>
+     <p id="subtitle" class="text-xl md:text-2xl text-gray-300 mb-8" style="font-family: 'Inter', sans-serif;">Faites vos pronostics pour la soirée ! 🍻</p>
+     <div class="flex flex-wrap justify-center gap-3 mb-10"><span class="px-4 py-2 rounded-full bg-red-900/50 border border-red-600 text-red-300">Kalvin</span> <span class="px-4 py-2 rounded-full bg-red-900/50 border border-red-600 text-red-300">Camille</span> <span class="px-4 py-2 rounded-full bg-red-900/50 border border-red-600 text-red-300">Laure</span> <span class="px-4 py-2 rounded-full bg-red-900/50 border border-red-600 text-red-300">Cannelle</span> <span class="px-4 py-2 rounded-full bg-red-900/50 border border-red-600 text-red-300">Tom</span> <span class="px-4 py-2 rounded-full bg-red-900/50 border border-red-600 text-red-300">Eliot</span>
+     </div><button onclick="startQuiz()" class="btn-fire px-10 py-4 rounded-full text-xl font-bold uppercase tracking-wider animate-pulse-glow"> 🎉 Commencer le Quiz </button>
+    </div>
+   </div><!-- Page Quiz -->
+   <div id="quiz-page" class="min-h-full flex flex-col items-center justify-center p-6 hidden">
+    <div class="w-full max-w-2xl">
+     <div class="mb-8 text-center">
+      <div class="text-sm text-gray-400 mb-2">
+       Question <span id="current-q">1</span> / <span id="total-q">15</span>
+      </div>
+      <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+       <div id="progress-bar" class="h-full bg-gradient-to-r from-red-600 to-orange-500 transition-all duration-500" style="width: 0%"></div>
+      </div>
+     </div>
+     <div id="question-card" class="card-dark rounded-2xl p-8 shadow-2xl animate-slideUp">
+      <h2 id="question-text" class="text-2xl md:text-3xl font-bold text-center mb-8" style="font-family: 'Bebas Neue', sans-serif;"><!-- Question dynamique --></h2>
+      <div id="options" class="grid grid-cols-2 gap-4"><!-- Options dynamiques -->
+      </div>
+     </div>
+    </div>
+   </div><!-- Page Résultats -->
+   <div id="results-page" class="min-h-full flex flex-col items-center justify-center p-6 hidden">
+    <div class="w-full max-w-2xl animate-slideUp">
+     <div class="text-center mb-8">
+      <div class="text-6xl mb-4">
+       🏆
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold mb-2" style="font-family: 'Bebas Neue', sans-serif; color: #dc2626;">CLASSEMENT FINAL</h1>
+      <p class="text-gray-400">Selon vos pronostics, voici qui boira le plus !</p>
+     </div>
+     <div id="ranking-list" class="space-y-4"><!-- Classement dynamique -->
+     </div>
+     <div class="text-center mt-10"><button onclick="resetQuiz()" class="btn-fire px-8 py-3 rounded-full font-bold uppercase tracking-wider"> 🔄 Recommencer </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: "QUI VA BOIRE LE PLUS ?",
+      subtitle: "Faites vos pronostics pour la soirée ! 🍻"
+    };
+
+    const people = ["Kalvin", "Camille", "Laure", "Cannelle", "Tom", "Eliot"];
+    let scores = {};
+    let questions = [];
+    let currentQuestion = 0;
+
+    // Créer les drapeaux arc-en-ciel quand Kalvin est cliqué
+    function createRainbowFlags() {
+      const rainbowEmojis = ['🏳️‍🌈', '🌈', '🎨', '✨', '💫', '⭐', '🎆', '🎇'];
+      
+      for (let i = 0; i < 30; i++) {
+        const flag = document.createElement('div');
+        flag.className = 'rainbow-flag';
+        flag.textContent = rainbowEmojis[Math.floor(Math.random() * rainbowEmojis.length)];
+        flag.style.left = Math.random() * window.innerWidth + 'px';
+        flag.style.top = -100 + 'px';
+        flag.style.animationDuration = (1.5 + Math.random() * 1) + 's';
+        flag.style.animation = `rainbow-fall ${1.5 + Math.random() * 1}s ease-in forwards`;
+        document.body.appendChild(flag);
+        
+        setTimeout(() => flag.remove(), 2500);
+      }
+    }
+
+    // Créer les fées de Cannelle
+    function createCanelleFairies() {
+      const emojis = ['🧚', '✨', '🌟'];
+      for (let i = 0; i < 15; i++) {
+        const fairy = document.createElement('div');
+        fairy.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        fairy.style.position = 'fixed';
+        fairy.style.left = Math.random() * window.innerWidth + 'px';
+        fairy.style.top = window.innerHeight + 'px';
+        fairy.style.fontSize = (1.5 + Math.random() * 1) + 'rem';
+        fairy.style.pointerEvents = 'none';
+        fairy.style.zIndex = '9999';
+        fairy.style.animation = `cannelle-rise ${5}s ease-out forwards`;
+        document.body.appendChild(fairy);
+        setTimeout(() => fairy.remove(), 5000);
+      }
+    }
+
+    // Créer les "AQUAFLAMME" de Tom
+    function createAquaflamme() {
+      for (let i = 0; i < 12; i++) {
+        const word = document.createElement('div');
+        word.textContent = 'AQUAFLAMME';
+        word.style.position = 'fixed';
+        word.style.left = Math.random() * window.innerWidth + 'px';
+        word.style.top = -50 + 'px';
+        word.style.fontSize = '1.5rem';
+        word.style.fontWeight = 'bold';
+        word.style.color = '#00bfff';
+        word.style.textShadow = '0 0 10px #00bfff, 0 0 20px #0099cc';
+        word.style.pointerEvents = 'none';
+        word.style.zIndex = '9999';
+        word.style.animation = `aquaflamme-fall ${7}s ease-in forwards`;
+        word.style.animationDelay = (i * 0.3) + 's';
+        document.body.appendChild(word);
+        setTimeout(() => word.remove(), 7300);
+      }
+    }
+
+    // Créer les "MONTRE TES ABDOS" d'Eliot
+    function createAbdos() {
+      for (let i = 0; i < 10; i++) {
+        const text = document.createElement('div');
+        text.textContent = '💪 MONTRE TES ABDOS 💪';
+        text.style.position = 'fixed';
+        text.style.left = Math.random() * window.innerWidth + 'px';
+        text.style.top = Math.random() * window.innerHeight + 'px';
+        text.style.fontSize = '1.3rem';
+        text.style.fontWeight = 'bold';
+        text.style.color = '#ff1493';
+        text.style.pointerEvents = 'none';
+        text.style.zIndex = '9999';
+        text.style.animation = `abdos-bounce ${6}s ease-in-out forwards`;
+        text.style.animationDelay = (i * 0.2) + 's';
+        document.body.appendChild(text);
+        setTimeout(() => text.remove(), 6200);
+      }
+    }
+
+    // Créer les "POTERIE" de Laure
+    function createPoterie() {
+      for (let i = 0; i < 8; i++) {
+        const word = document.createElement('div');
+        word.textContent = '🏺 POTERIE 🏺';
+        word.style.position = 'fixed';
+        word.style.left = Math.random() * window.innerWidth + 'px';
+        word.style.top = Math.random() * window.innerHeight + 'px';
+        word.style.fontSize = '2rem';
+        word.style.fontWeight = 'bold';
+        word.style.color = '#d4a574';
+        word.style.textShadow = '0 0 10px rgba(212, 165, 116, 0.8)';
+        word.style.pointerEvents = 'none';
+        word.style.zIndex = '9999';
+        word.style.animation = `poterie-spin ${6}s ease-in forwards`;
+        word.style.animationDelay = (i * 0.15) + 's';
+        document.body.appendChild(word);
+        setTimeout(() => word.remove(), 6150);
+      }
+    }
+
+    // Créer les "ESTEBAN ❤️" de Camille
+    function createEsteban() {
+      for (let i = 0; i < 15; i++) {
+        const text = document.createElement('div');
+        text.textContent = 'ESTEBAN ❤️';
+        text.style.position = 'fixed';
+        text.style.left = Math.random() * window.innerWidth + 'px';
+        text.style.top = window.innerHeight + 'px';
+        text.style.fontSize = (1.2 + Math.random() * 0.8) + 'rem';
+        text.style.fontWeight = 'bold';
+        text.style.color = '#ff69b4';
+        text.style.pointerEvents = 'none';
+        text.style.zIndex = '9999';
+        text.style.animation = `esteban-float ${7}s ease-out forwards`;
+        text.style.animationDelay = (i * 0.1) + 's';
+        document.body.appendChild(text);
+        setTimeout(() => text.remove(), 7100);
+      }
+    }
+
+    // Générer toutes les paires possibles + questions sympas
+    function generateQuestions() {
+      const pairs = [];
+      const specialQuestions = [
+        "Qui finira le premier inconscient ?",
+        "Qui va pécho en premier ?",
+        "Qui vomira en premier ?",
+        "Qui va faire le plus de bêtises ?",
+        "Qui va dire des trucs bizarres ?",
+        "Qui sera le plus honnête en fin de soirée ?",
+        "Qui va envoyer des messages bizarres ?",
+        "Qui va danser sur la table ?"
+      ];
+      
+      // Ajouter toutes les paires
+      for (let i = 0; i < people.length; i++) {
+        for (let j = i + 1; j < people.length; j++) {
+          pairs.push([people[i], people[j]]);
+        }
+      }
+      
+      // Ajouter les questions spéciales (une par personne)
+      specialQuestions.forEach(question => {
+        pairs.push([question, null]);
+      });
+      
+      // Mélanger les questions
+      return pairs.sort(() => Math.random() - 0.5);
+    }
+
+    function initScores() {
+      scores = {};
+      people.forEach(p => scores[p] = 0);
+    }
+
+    function startQuiz() {
+      initScores();
+      questions = generateQuestions();
+      currentQuestion = 0;
+      
+      document.getElementById('welcome-page').classList.add('hidden');
+      document.getElementById('quiz-page').classList.remove('hidden');
+      document.getElementById('results-page').classList.add('hidden');
+      document.getElementById('total-q').textContent = questions.length;
+      
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const [item1, item2] = questions[currentQuestion];
+      
+      document.getElementById('current-q').textContent = currentQuestion + 1;
+      document.getElementById('progress-bar').style.width = `${((currentQuestion) / questions.length) * 100}%`;
+      
+      let questionText = '';
+      let isSpecialQuestion = item2 === null;
+      
+      if (isSpecialQuestion) {
+        questionText = item1;
+      } else {
+        const questionTemplates = [
+          `${item1} ou ${item2} ?`,
+          `Qui boira le plus entre ${item1} et ${item2} ?`,
+          `${item1} vs ${item2} - Qui tient le moins ?`,
+          `Le/La plus chaud(e) : ${item1} ou ${item2} ?`
+        ];
+        questionText = questionTemplates[Math.floor(Math.random() * questionTemplates.length)];
+      }
+      
+      document.getElementById('question-text').textContent = questionText;
+      
+      let optionsHtml = '';
+      if (isSpecialQuestion) {
+        optionsHtml = people.map(person => `
+          <button onclick="selectAnswer('${person}')" class="person-card rounded-xl p-6 text-center hover:bg-red-900/30">
+            <div class="text-4xl mb-2">🍺</div>
+            <div class="text-xl font-bold">${person}</div>
+          </button>
+        `).join('');
+      } else {
+        optionsHtml = `
+          <button onclick="selectAnswer('${item1}')" class="person-card rounded-xl p-6 text-center hover:bg-red-900/30">
+            <div class="text-4xl mb-2">🍺</div>
+            <div class="text-xl font-bold">${item1}</div>
+          </button>
+          <button onclick="selectAnswer('${item2}')" class="person-card rounded-xl p-6 text-center hover:bg-red-900/30">
+            <div class="text-4xl mb-2">🍺</div>
+            <div class="text-xl font-bold">${item2}</div>
+          </button>
+        `;
+      }
+      
+      document.getElementById('options').innerHTML = optionsHtml;
+      
+      // Animation
+      document.getElementById('question-card').classList.remove('animate-slideUp');
+      void document.getElementById('question-card').offsetWidth;
+      document.getElementById('question-card').classList.add('animate-slideUp');
+    }
+
+    function selectAnswer(person) {
+      scores[person]++;
+      
+      // Effets spéciaux pour chaque personne
+      if (person === 'Kalvin') {
+        createRainbowFlags();
+        const buttons = document.querySelectorAll('.person-card');
+        buttons.forEach(btn => {
+          if (btn.textContent.includes('Kalvin')) {
+            btn.classList.add('kalvin-selected');
+            setTimeout(() => btn.classList.remove('kalvin-selected'), 500);
+          }
+        });
+      } else if (person === 'Cannelle') {
+        createCanelleFairies();
+      } else if (person === 'Tom') {
+        createAquaflamme();
+      } else if (person === 'Eliot') {
+        createAbdos();
+      } else if (person === 'Laure') {
+        createPoterie();
+      } else if (person === 'Camille') {
+        createEsteban();
+      }
+      
+      currentQuestion++;
+      
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById('quiz-page').classList.add('hidden');
+      document.getElementById('results-page').classList.remove('hidden');
+      document.getElementById('progress-bar').style.width = '100%';
+      
+      // Trier par score décroissant
+      const ranking = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      
+      const emojis = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣', '6️⃣'];
+      const medals = ['🏆', '🥈', '🥉', '🎖️', '🎖️', '🎖️'];
+      const comments = [
+        "Le/La champion(ne) de la soirée !",
+        "Pas loin du podium !",
+        "Médaille de bronze !",
+        "Honorable !",
+        "Raisonnable...",
+        "Le/La plus sage !"
+      ];
+      
+      let rankingHtml = '';
+      ranking.forEach(([name, score], index) => {
+        const rankClass = index === 0 ? 'rank-1' : index === 1 ? 'rank-2' : index === 2 ? 'rank-3' : 'bg-gray-700';
+        const delay = index * 0.1;
+        
+        rankingHtml += `
+          <div class="person-card rounded-xl p-4 flex items-center gap-4 animate-slideUp" style="animation-delay: ${delay}s; opacity: 0;">
+            <div class="w-12 h-12 rounded-full ${rankClass} flex items-center justify-center text-2xl font-bold">
+              ${index + 1}
+            </div>
+            <div class="flex-1">
+              <div class="text-xl font-bold">${emojis[index]} ${name}</div>
+              <div class="text-sm text-gray-400">${comments[index]}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-2xl font-bold text-red-400">${score}</div>
+              <div class="text-xs text-gray-500">votes</div>
+            </div>
+          </div>
+        `;
+      });
+      
+      document.getElementById('ranking-list').innerHTML = rankingHtml;
+    }
+
+    function resetQuiz() {
+      document.getElementById('results-page').classList.add('hidden');
+      document.getElementById('welcome-page').classList.remove('hidden');
+    }
+
+    // Element SDK
+    async function onConfigChange(config) {
+      const title = config.main_title || defaultConfig.main_title;
+      const subtitle = config.subtitle || defaultConfig.subtitle;
+      
+      document.getElementById('main-title').textContent = title;
+      document.getElementById('subtitle').textContent = subtitle;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["main_title", config.main_title || defaultConfig.main_title],
+        ["subtitle", config.subtitle || defaultConfig.subtitle]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d0d7d802311ed85',t:'MTc3MTU4NTEyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
